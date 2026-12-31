@@ -21,7 +21,9 @@ test('legal spawn trace takes first legal kick and clears exact pre-clear rows',
   assert.deepEqual(p.snapshot().active, { kind:'T', x:4, y:18, r:2 });
   assert.equal(p.snapshot().rotation, 2);
   p.act('hard');
-  assert.deepEqual(p.result, { passed:true, event:{ kind:'T', spin:'full', rows:[18,19], kick:2, corners:[false,true,true,true] } });
+  assert.equal(p.result?.passed,true);
+  const {kind,spin,rows,kick,corners} = p.result!.event!;
+  assert.deepEqual({kind,spin,rows,kick,corners},{kind:'T',spin:'full',rows:[18,19],kick:2,corners:[false,true,true,true]});
 });
 
 test('real ordinary Double and Mini are rejected, even a two-row Mini event', () => {

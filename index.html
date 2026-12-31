@@ -1,1 +1,57 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Spin Lab — Finish It</title></head><body><main><header><p class="eyebrow">SPIN LAB / 01</p><h1>Finish It</h1><p>Lock a full T-Spin Double.</p></header><div id="arena" tabindex="0" role="region" aria-label="Playfield" aria-describedby="controls"><canvas width="320" height="640" aria-label="10 by 20 playfield"></canvas><aside><h2>Hold</h2><canvas id="hold" width="96" height="56" aria-label="Hold"></canvas><h2>Next</h2><canvas id="next" width="96" height="56" aria-label="Next"></canvas><p id="result" role="status" aria-live="polite">In play</p><button id="pause">Pause</button><button id="retry">Retry</button><div id="menu" hidden aria-label="Pause menu"><button id="resume">Resume</button><button id="menuRetry">Retry</button></div></aside></div><section id="controls"><h2>Controls</h2><p>← / → Move · ↓ Soft drop · Space Hard drop · Z / X Rotate ↶ / ↷ · C Hold · R Retry · Esc Pause</p><p>D-pad ← / → Move · ↓ / ↑ Soft / Hard drop · West / South Rotate ↶ / ↷ · RB / R1 Hold · Menu / Options Pause</p><p>Menu: D-pad ↑ / ↓ and South to select.</p><p id="padStatus">Press a controller button to connect a standard-mapped controller.</p></section></main><script type="module" src="/src/main.ts"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spin Lab</title>
+</head>
+<body>
+<div id="aurora" aria-hidden="true"></div>
+<main>
+  <header><p class="eyebrow">SPIN LAB <span id="variant"></span></p><h1 id="modeTitle">Finish It</h1><p id="objective">Lock a full T-Spin Double.</p></header>
+  <div id="arena" tabindex="0" role="region" aria-label="Playfield" aria-describedby="controls">
+    <div id="effects" aria-hidden="true"><div id="ripple"></div></div>
+    <canvas width="320" height="640" aria-label="10 by 20 playfield"></canvas>
+    <aside>
+      <div id="holdPreview"><h2>Hold</h2><canvas id="hold" width="96" height="56" aria-label="Hold"></canvas></div>
+      <h2>Next</h2><canvas id="next" width="96" height="56" role="img" aria-label="Next"></canvas>
+      <p id="result" role="status" aria-live="polite">In play</p>
+      <p id="firstPlacement" hidden></p>
+      <p id="runMetrics" hidden></p><p id="lastRun" hidden></p>
+      <div id="tools">
+        <button id="pause">Pause</button><button id="retry">Retry</button><button id="modes">Modes</button>
+        <button id="hint" hidden>Show hint</button><button id="advance" hidden>Next pocket</button>
+      </div>
+      <section id="menu" class="panel" hidden aria-label="Pause menu">
+        <button id="resume">Resume</button><button id="menuRetry">Retry</button><button id="menuModes">Modes</button>
+        <button id="menuHint" hidden>Show hint</button><button id="menuAdvance" hidden>Next pocket</button>
+      </section>
+      <section id="chooser" class="panel" hidden aria-label="Mode chooser">
+        <h2>Choose a mode</h2>
+        <button id="chooseFinish">Finish It</button><button id="chooseBuild">Build It</button>
+        <button id="chooseFind">Find It</button><button id="chooseWell">Keep the Well Open</button>
+        <button id="chooseEmpty">Empty Board</button><button id="cancelMode">Back</button>
+      </section>
+      <section id="hints" class="panel" hidden aria-label="Build It hints">
+        <h2>Build It hint</h2><p id="hintText" role="status"></p>
+        <div id="demo" hidden>
+          <canvas id="demoBoard" width="130" height="260" role="img" aria-label="Separate T-Spin demonstration"></canvas>
+          <p id="demoStep" role="status"></p>
+        </div>
+        <button id="moreHint">Show next hint</button><button id="stepDemo" hidden>Next demo step</button>
+        <button id="leaveHints">Resume</button>
+      </section>
+    </aside>
+  </div>
+  <section id="controls">
+    <h2>Controls</h2>
+    <p>← / → Move · ↓ Soft drop · Space Hard drop · Z / ↑ Rotate ↶ / ↷ · C Hold (Finish It / Empty Board) · R Retry · Esc Pause</p>
+    <p>D-pad ← / → Move · ↓ / ↑ Soft / Hard drop · West / South Rotate ↶ / ↷ · RB / R1 Hold (Finish It / Empty Board) · Menu / Options Pause</p>
+    <p>Menus: ↑ / ↓ and Enter, or D-pad ↑ / ↓ and South.</p>
+    <p id="padStatus">Press a controller button to connect a standard-mapped controller.</p>
+    <button id="motion" aria-pressed="false">Reduced motion</button>
+  </section>
+</main>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

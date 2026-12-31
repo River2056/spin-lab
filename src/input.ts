@@ -1,7 +1,7 @@
 import type { Action } from './rules.ts';
 export const DAS=10, ARR=3, SOFT_REPEAT=2;
 export const keyboard: Partial<Record<string,Action>> = {
-  ArrowLeft:'left',ArrowRight:'right',ArrowDown:'soft',Space:'hard',KeyZ:'ccw',KeyX:'cw',KeyC:'hold',
+  ArrowLeft:'left',ArrowRight:'right',ArrowDown:'soft',ArrowUp:'cw',Space:'hard',KeyZ:'ccw',KeyC:'hold',
 };
 export const padButtons: Record<number,Action> = {0:'cw',2:'ccw',5:'hold',12:'hard',13:'soft',14:'left',15:'right'};
 interface Held { action:Action; age:number }

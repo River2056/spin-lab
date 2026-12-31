@@ -2,6 +2,14 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { Input, DAS, ARR, padButtons, keyboard } from '../src/input.ts';
 
+test('Up rotates clockwise, X is unbound, and controller Up still hard drops', () => {
+  assert.equal(keyboard.ArrowUp,'cw');
+  assert.equal(keyboard.KeyX,undefined);
+  assert.equal(keyboard.KeyZ,'ccw');
+  assert.equal(keyboard.Space,'hard');
+  assert.equal(padButtons[12],'hard');
+});
+
 test('keyboard and gamepad share tap and repeat ticks', () => {
   for(const [source,action] of [['key:ArrowLeft',keyboard.ArrowLeft],['pad:14',padButtons[14]]] as const) {
     const input = new Input();
